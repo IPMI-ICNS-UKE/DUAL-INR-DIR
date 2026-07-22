@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inrdir"
+version = "0.1.0"
+description = "Implicit neural representations for large-deformation lung registration"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+   "matplotlib>=3.9.0",
+   "monai>=1.5.2",
+   "numpy>=2.2.6",
+   "pyyaml>=6.0.3",
+   "ruff>=0.15.7",
+   "scipy>=1.15.3",
+   "simpleitk>=2.5.3",
+   "torch>=2.11.0",
+   "torchvision>=0.26.0",
+   "tqdm>=4.67.3",
+]
+
+[project.optional-dependencies]
+segmentation = [
+   "TotalSegmentator",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
